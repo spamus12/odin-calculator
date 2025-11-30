@@ -11,6 +11,10 @@
 <body>
     <div class="calculator-body">
 
+        <div class="overflow-display">
+            <div class="overflow-text">OUTPUT OVERFLOW</div>
+        </div>
+
         <div class="calculator-display-box">
             <div class="calculator-display-text"></div>
         </div>
@@ -21,35 +25,35 @@
                 <button class="blank"></button>
                 <button class="blank"></button>
                 <button class="clear">C</button>
-                <button class="add">+</button>
+                <button class="add" onclick="setOperator('+')">+</button>
             </div>
 
             <div class="buttons row-two">
                 <button class="one" onclick="updateDisplay(1)">1</button>
                 <button class="two" onclick="updateDisplay(2)">2</button>
                 <button class="three" onclick="updateDisplay(3)">3</button>
-                <button class="subtract">-</button>
+                <button class="subtract" onclick="setOperator('-')">-</button>
             </div>
 
             <div class="buttons row-three">
                 <button class="four" onclick="updateDisplay(4)">4</button>
                 <button class="five" onclick="updateDisplay(5)">5</button>
                 <button class="six" onclick="updateDisplay(6)">6</button>
-                <button class="multiply">x</button>
+                <button class="multiply" onclick="setOperator('*')">x</button>
             </div>
 
             <div class="buttons row-four">
                 <button class="seven" onclick="updateDisplay(7)">7</button>
                 <button class="eight" onclick="updateDisplay(8)">8</button>
                 <button class="nine" onclick="updateDisplay(9)">9</button>
-                <button class="divide">÷</button>
+                <button class="divide" onclick="setOperator('/')">÷</button>
             </div>
 
             <div class="buttons row-five">
                 <button class="blank"></button>
                 <button class="zero" onclick="updateDisplay(0)">0</button>
                 <button class="decimal">.</button>
-                <button class="operate">=</button>
+                <button class="operate" onclick="equals()">=</button>
             </div>
 
         </div>
