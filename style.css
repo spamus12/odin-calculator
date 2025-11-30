@@ -1,0 +1,29 @@
+* {
+    outline: 2px solid red;
+}
+
+body {
+    padding: 20px;
+}
+
+
+/* Calculator body */
+
+.calculator-body {
+    background-color: #555563;
+    border-radius: 10px;
+    width: 500px;
+    padding: 15px;
+}
+
+.calculator-display-box {
+    background-color: #f5765d;
+    border-radius: 10px;
+    height: 40px;
+    padding:10px;
+    margin-bottom: 40px;
+}
+
+.calculator-display-text {
+    height: 100%;
+}
