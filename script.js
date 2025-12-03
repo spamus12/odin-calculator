@@ -57,6 +57,13 @@ function updateDisplay(num) {
 }
 
 
+// Backspace function
+function backspace() {
+    console.log("Backspacing");
+    display.textContent = display.textContent.substring(0, display.textContent.length - 1);
+}
+
+
 // Set the operator of the current operation
 // If an operation has started, then evaluate the current operation
 function setOperator(o) {
