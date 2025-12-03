@@ -4,6 +4,7 @@ let currentOperator = null;
 let waitingForOperator = true;
 let currentCalculation = 0;
 let operand = 0;
+let endOfOperation = false;
 
 // Used for chain evaluation
 // Becomes true after the first operator is chosen,
@@ -13,7 +14,6 @@ let inOperation = false;
 
 // Maximum display size
 const MAX_DISPLAY = 12;
-
 
 // Document elements
 let display = document.querySelector(".calculator-display-text");
@@ -28,7 +28,11 @@ let floatDisplayText = () => {
 
 // Update the display with each button press
 // If an operator was just selected, clear the display
+// If pressed immediately after equals(), then clear
 function updateDisplay(num) {
+
+    if (endOfOperation) clearOperations();
+
     if (!waitingForOperator) {
         console.log("Operator selected, clearing display");
         operand = floatDisplayText();
@@ -37,10 +41,12 @@ function updateDisplay(num) {
         display.textContent = "";
         waitingForOperator = true;
     }
+
     if (display.textContent.length === MAX_DISPLAY) {
         console.log("Maximum display reached");
         return;
     }
+
     console.log("Button " + num +  " clicked");
     display.textContent += num;
 }
@@ -55,6 +61,8 @@ function setOperator(o) {
         operand = floatDisplayText();
         operate();
     }
+
+    endOfOperation = false;             // If endOfOperation is true, set it to false
 
     console.log("Operator set to " + o);
     waitingForOperator = false;
@@ -104,8 +112,9 @@ function operate() {
 
 // Function for the operate button
 function equals() {
-    operand = parseFloat(display.textContent);
+    operand = floatDisplayText();
     operate();
+    endOfOperation = true;
 }
 
 
@@ -124,5 +133,6 @@ function clearOperations() {
     operand = 0;
     display.textContent = "";
     inOperation = false;
+    endOfOperation = false;
     console.log("Operations reset");
 }
