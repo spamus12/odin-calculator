@@ -123,5 +123,6 @@ function clearOperations() {
     currentCalculation = 0;
     operand = 0;
     display.textContent = "";
+    inOperation = false;
     console.log("Operations reset");
 }
