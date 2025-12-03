@@ -5,6 +5,12 @@ let waitingForOperator = true;
 let currentCalculation = 0;
 let operand = 0;
 
+// Used for chain evaluation
+// Becomes true after the first operator is chosen,
+// and, with each subsequent operator, will evaluate
+// the current operation in a chain
+let inOperation = false;
+
 // Maximum display size
 const MAX_DISPLAY = 12;
 
@@ -14,12 +20,18 @@ let display = document.querySelector(".calculator-display-text");
 let overflow = document.querySelector(".overflow-text");
 
 
+// Easy retrieval of input
+let floatDisplayText = () => {
+    return parseFloat(display.textContent);
+};
+
+
 // Update the display with each button press
 // If an operator was just selected, clear the display
 function updateDisplay(num) {
     if (!waitingForOperator) {
         console.log("Operator selected, clearing display");
-        operand = parseFloat(display.textContent);
+        operand = floatDisplayText();
         console.log("Storing operand: " + operand);
         currentCalculation = operand;
         display.textContent = "";
@@ -35,9 +47,18 @@ function updateDisplay(num) {
 
 
 // Set the operator of the current operation
+// If an operation has started, then evaluate the current operation
 function setOperator(o) {
+
+    if (inOperation && operand != null) {
+        console.log("Chain operation detected, evaluating");
+        operand = floatDisplayText();
+        operate();
+    }
+
     console.log("Operator set to " + o);
     waitingForOperator = false;
+    inOperation = true;
     currentOperator = o;
 }
 
@@ -74,6 +95,7 @@ function operate() {
     }
 
     display.textContent = String(currentCalculation).substring(0, MAX_DISPLAY);
+    operand = null;
     
     // Check if display overflow
     if (String(currentCalculation).length > MAX_DISPLAY) displayOverflow();
