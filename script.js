@@ -92,3 +92,14 @@ function displayOverflow() {
     console.log("Display overflow");
     overflow.style.color = "white";
 }
+
+
+// Clear the display and reset operation variables
+function clearOperations() {
+    currentOperator = null;
+    waitingForOperator = true;
+    currentCalculation = 0;
+    operand = 0;
+    display.textContent = "";
+    console.log("Operations reset");
+}
