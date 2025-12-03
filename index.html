@@ -11,10 +11,6 @@
 <body>
     <div class="calculator-body">
 
-        <div class="overflow-display">
-            <div class="overflow-text">OUTPUT OVERFLOW</div>
-        </div>
-
         <div class="calculator-display-box">
             <div class="calculator-display-text"></div>
         </div>
@@ -52,7 +48,7 @@
             <div class="buttons row-five">
                 <button class="blank"></button>
                 <button class="zero" onclick="updateDisplay(0)">0</button>
-                <button class="decimal">.</button>
+                <button class="decimal" onclick="updateDisplay('.')">.</button>
                 <button class="operate" onclick="equals()">=</button>
             </div>
 

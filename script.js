@@ -17,7 +17,6 @@ const MAX_DISPLAY = 12;
 
 // Document elements
 let display = document.querySelector(".calculator-display-text");
-let overflow = document.querySelector(".overflow-text");
 
 
 // Easy retrieval of input
@@ -29,6 +28,7 @@ let floatDisplayText = () => {
 // Update the display with each button press
 // If an operator was just selected, clear the display
 // If pressed immediately after equals(), then clear
+// If adding a decimal point, only add if there isn't already one
 function updateDisplay(num) {
 
     if (endOfOperation) clearOperations();
@@ -44,6 +44,11 @@ function updateDisplay(num) {
 
     if (display.textContent.length === MAX_DISPLAY) {
         console.log("Maximum display reached");
+        return;
+    }
+
+    if (num === '.' && display.textContent.includes('.')) {
+        console.log("Decimal point already in number");
         return;
     }
 
@@ -98,15 +103,13 @@ function operate() {
                 console.log("Error: divide by zero");
                 return;
             }
+
             currentCalculation /= operand;
             break;
     }
 
     display.textContent = String(currentCalculation).substring(0, MAX_DISPLAY);
     operand = null;
-    
-    // Check if display overflow
-    if (String(currentCalculation).length > MAX_DISPLAY) displayOverflow();
 }
 
 
@@ -115,13 +118,6 @@ function equals() {
     operand = floatDisplayText();
     operate();
     endOfOperation = true;
-}
-
-
-// Show if evaluated display has too many digits
-function displayOverflow() {
-    console.log("Display overflow");
-    overflow.style.color = "white";
 }
 
 
